@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Next.js build output"
+paths = ['''^\.next/''']
