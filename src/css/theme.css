@@ -1,7 +1,7 @@
 /*
  * App theme — a dark "midnight" kiosk palette giving the app an engraved-plaque
- * visual language instead of unstyled defaults. Colours/type live as custom properties; components only
- * ever reference the token.
+ * visual language instead of unstyled defaults. Colours/type live as custom
+ * properties; components only ever reference the token.
  */
 
 :root {

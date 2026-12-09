@@ -75,9 +75,9 @@ backed by an embedded SQLite database — one process, one port.
   module reloads don't reopen the file.
 
 - **Theming** (`src/css/theme.css`): a single hand-authored dark "midnight"
-  theme, expressed entirely as CSS custom properties (`--k-*` tokens: backgrounds, panel/border colors,
-  accent gradient, text tiers, status colors, serif/sans font stacks, a 4px
-  base radius). No CSS framework, no light/dark toggle — one fixed theme
+  theme, expressed entirely as CSS custom properties (`--k-*` tokens:
+  backgrounds, panel/border colors, accent gradient, text tiers, status
+  colors, serif/sans font stacks, a 4px base radius). No CSS framework, no light/dark toggle — one fixed theme
   consumed by shared classes (`.panel`, `.btn`, `.btn-primary`, `.page-header`,
   `.app-nav`, etc.) and by inline `style` objects in components that
   reference the same tokens (e.g. `TemplateEditorPage`'s `styles` object).
