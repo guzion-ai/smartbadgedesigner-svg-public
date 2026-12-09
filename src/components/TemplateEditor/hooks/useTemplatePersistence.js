@@ -7,6 +7,11 @@ import { API_ERROR_DISPLAY, API_SAVE_DISPLAY } from "../../../config/appConfig";
  * Owns template API loading/saving state and notifications.
  * The editor keeps the form values and SVG editor instance; this hook receives
  * those values and commits them through the existing templates API.
+ *
+ * `resolvePendingSvg` lets the playground hand over edits it has not applied to
+ * the working SVG yet. Saving what is merely on screen would otherwise persist
+ * the pre-edit document, so Save takes the pending string over state when the
+ * two disagree.
  */
 export default function useTemplatePersistence({
   id,
@@ -17,6 +22,7 @@ export default function useTemplatePersistence({
   frontSvg,
   backSvg,
   side,
+  resolvePendingSvg,
   setName,
   setDescription,
   setFrontSvg,
@@ -85,9 +91,29 @@ export default function useTemplatePersistence({
     setError("");
     setSavedMessage("");
 
-    // React state holds the working SVG for both sides.
-    const latestFront = frontSvg;
-    const latestBack = backSvg;
+    // React state holds the working SVG for both sides, except for edits the
+    // playground is still holding for the side on screen. Those are read
+    // directly rather than applied first: setCurrentSvg would not re-render
+    // before this function reads frontSvg/backSvg, so state is a tick stale.
+    let latestFront = frontSvg;
+    let latestBack = backSvg;
+
+    const pending = resolvePendingSvg?.();
+
+    if (pending?.error) {
+      const markupError = new Error(
+        `Fix the ${side} SVG markup before saving: ${pending.error}`,
+      );
+      showApiError(markupError, markupError.message);
+      savingRef.current = false;
+      setSaving(false);
+      return;
+    }
+
+    if (pending?.svg) {
+      if (side === "front") latestFront = pending.svg;
+      else latestBack = pending.svg;
+    }
 
     if (!name.trim()) {
       const validationError = new Error("Template name is required.");

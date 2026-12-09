@@ -1040,6 +1040,27 @@ export default function useSvgPlayground({
     return source;
   }, [source, previewError, setCurrentSvg, side]);
 
+  // True while the code box holds edits that have not been applied to the
+  // working SVG. Control moves and hand-edits both land in `source` only, so
+  // without this a user can edit, hit Save, and persist the pre-edit document.
+  const hasPendingChanges = useMemo(() => {
+    if (!source.trim()) return false;
+    return source !== (typeof currentSvg === "string" ? currentSvg : "");
+  }, [source, currentSvg]);
+
+  // The pending document, for callers that must not go through React state.
+  //
+  // Save needs the edits in the same tick it runs, and `setCurrentSvg` would
+  // not have re-rendered by then, so it reads the string from here instead of
+  // applying first and hoping state caught up. Returns null when there is
+  // nothing pending or the markup is invalid, so Save can refuse rather than
+  // persist a document that will not parse.
+  const getPendingSvg = useCallback(() => {
+    if (!hasPendingChanges) return null;
+    if (previewError) return { error: previewError };
+    return { svg: source };
+  }, [hasPendingChanges, previewError, source]);
+
   // Loads the side's full SVG into the code box and selects a starting
   // element, so the playground always opens showing the real document.
   //
@@ -1127,6 +1148,8 @@ export default function useSvgPlayground({
     uploadImage,
     copyMarkup,
     applyToTemplate,
+    hasPendingChanges,
+    getPendingSvg,
     loadFromTemplate,
   };
 }

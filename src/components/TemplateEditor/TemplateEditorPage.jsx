@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import useTemplatePrint from "./hooks/useTemplatePrint";
 import TemplateDetails from "./components/TemplateDetails";
@@ -48,6 +48,15 @@ export default function TemplateEditorPage({ id }) {
   const [previewJson, setPreviewJson] = useState("");
   const [previewEditorView, setPreviewEditorView] = useState("attributes");
 
+  // The playground is created below (it needs `side`), but persistence needs to
+  // reach into it at save time. A ref breaks that cycle without reordering the
+  // hooks.
+  const playgroundRef = useRef(null);
+  const resolvePendingSvg = useCallback(
+    () => playgroundRef.current?.getPendingSvg() ?? null,
+    [],
+  );
+
   const { loading, saving, error, savedMessage, save } = useTemplatePersistence(
     {
       id,
@@ -58,6 +67,7 @@ export default function TemplateEditorPage({ id }) {
       frontSvg,
       backSvg,
       side,
+      resolvePendingSvg,
       setName,
       setDescription,
       setFrontSvg,
@@ -76,6 +86,8 @@ export default function TemplateEditorPage({ id }) {
     open: true,
     side,
   });
+
+  playgroundRef.current = playground;
 
   const { svgFieldSchema, previewData, updatePreviewField } = usePreviewData({
     currentSvg,
@@ -253,7 +265,6 @@ export default function TemplateEditorPage({ id }) {
                     onReset={playground.resetShape}
                     onCopy={playground.copyMarkup}
                     onApply={playground.applyToTemplate}
-                    onLoad={playground.loadFromTemplate}
                     styles={styles}
                   />
                 </div>

@@ -12,7 +12,7 @@
 		"db:sql": "node scripts/generate-sql.mjs"
 	},
 	"dependencies": {
-		"better-sqlite3": "^12.11.1",
+		"better-sqlite3": "^12.4.1",
 		"bwip-js": "^4.11.2",
 		"next": "16.5.1",
 		"react": "^19.0.0",

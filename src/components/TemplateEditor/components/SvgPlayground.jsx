@@ -40,7 +40,6 @@ export default function SvgPlayground({
   onReset,
   onCopy,
   onApply,
-  onLoad,
   styles,
 }) {
   // Which layers the user has explicitly opened or closed. Layers not listed
@@ -541,18 +540,10 @@ export default function SvgPlayground({
           type="button"
           className="btn"
           disabled={saving}
-          title="Discard every change made since the playground was opened."
+          title={`Discard unapplied edits and reload the ${side} SVG.`}
           onClick={onReset}
         >
           Reset
-        </button>
-        <button
-          type="button"
-          className="btn"
-          disabled={saving}
-          onClick={() => onLoad()}
-        >
-          Reload {side} SVG
         </button>
         <span style={styles.playgroundStatus}>
           {sourceEdited ? "Showing your edited SVG" : `Showing the ${side} SVG`}

@@ -44,7 +44,7 @@ BEGIN TRANSACTION;
 
 -- Visitor Badge - Portrait
 INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
-  '8ed8b7d5-b981-448d-84bb-2a583a0f2929',
+  '155d04a8-6340-40d7-b161-c06971b65f00',
   'Visitor Badge - Portrait',
   'Portrait visitor badge with photo, QR, barcode, and privilege icons.',
   '<svg width="208" height="333" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -86,7 +86,7 @@ INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
 
 -- Access Badge - Portrait
 INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
-  '5a50210b-a357-4ac0-93da-cf426df29314',
+  '856a8835-ec5a-441d-a9e3-7461c21ba491',
   'Access Badge - Portrait',
   'Portrait access badge with photo, QR, barcode, and privilege icons.',
   '<svg width="208" height="333" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -135,7 +135,7 @@ INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
 
 -- Visitor Badge - Host
 INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
-  '78d89a3c-2199-44b8-bf50-fef7006d8517',
+  '9ee3056b-5719-4e6d-9d1c-68ff96aeda27',
   'Visitor Badge - Host',
   'Portrait visitor badge showing host name, QR, and validity date.',
   '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="508" viewBox="0 0 320 508" xmlns:c2pa="http://c2pa.org/manifest">
@@ -189,7 +189,7 @@ INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
 
 -- Visitor Badge - Company
 INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
-  'b8c9422a-a31b-44c5-b0c5-d670b7a6e485',
+  'd26d002e-44e6-4b27-82e1-9a6e0599cc89',
   'Visitor Badge - Company',
   'Portrait visitor badge showing company and validity date.',
   '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="508" viewBox="0 0 320 508" xmlns:c2pa="http://c2pa.org/manifest">
@@ -235,7 +235,7 @@ INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
 
 -- Visitor Pass - Landscape
 INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
-  '7138be63-7d7d-4ff7-85b2-0fd10b2abaac',
+  'b3e8ac5e-75a2-44e4-9266-56d1fe96a73b',
   'Visitor Pass - Landscape',
   'Landscape visitor pass with host, company, validity, and QR.',
   '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="508" height="320" viewBox="0 0 508 320" xmlns:c2pa="http://c2pa.org/manifest">
@@ -296,7 +296,7 @@ INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
 
 -- Visitor Badge - Compact
 INSERT INTO cardtemplate (id, name, description, front_svg, back_svg) VALUES (
-  '7f4428b5-593e-4806-82c6-e2bd0d24f4e6',
+  '695e96eb-c9d2-4104-9d80-c7e1be8cc1b9',
   'Visitor Badge - Compact',
   'Compact portrait visitor badge with host line and barcode.',
   '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="508" viewBox="0 0 320 508" xmlns:c2pa="http://c2pa.org/manifest">
