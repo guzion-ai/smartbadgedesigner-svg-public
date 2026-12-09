@@ -7,7 +7,9 @@
 	"scripts": {
 		"dev": "next dev -p 3010",
 		"build": "next build",
-		"start": "next start -p 3010"
+		"start": "next start -p 3010",
+		"db:init": "node scripts/init-db.mjs",
+		"db:sql": "node scripts/generate-sql.mjs"
 	},
 	"dependencies": {
 		"better-sqlite3": "^13.2.0",

@@ -45,10 +45,31 @@ Open `http://localhost:3010` in a browser. The UI and the `/api/*` routes
 are served by the same Next.js process — no separate server or proxy
 needed.
 
+### Database
+
 The SQLite database is not committed. On first start, `src/lib/db.js`
 creates `data/badge-designer.sqlite`, applies the schema, and seeds the
 six sample badges in `src/lib/seedTemplates.js` so the editor has
-something to open. Delete the file to start over.
+something to open.
+
+To build or reset the database without starting the app:
+
+```bash
+npm run db:init            # create data/badge-designer.sqlite
+npm run db:init -- --force # delete an existing one first, then rebuild
+```
+
+Both run `scripts/schema.sql`, which drops and recreates the tables and
+reloads the samples. With the `sqlite3` CLI installed you can apply the
+same file directly:
+
+```bash
+sqlite3 data/badge-designer.sqlite < scripts/schema.sql
+```
+
+`scripts/schema.sql` is generated from `src/lib/seedTemplates.js`. After
+editing the seed templates, regenerate it with `npm run db:sql` so the
+script and the app's first-run seeding stay in step.
 
 For a production build:
 
