@@ -1,7 +1,8 @@
 .env
-.env
-.env
+.env.*
 .next/
 node_modules/
-.env
-.env
+
+# SQLite runtime files (WAL journal and shared-memory index)
+data/*.sqlite-shm
+data/*.sqlite-wal
