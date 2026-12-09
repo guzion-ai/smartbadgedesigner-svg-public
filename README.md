@@ -45,6 +45,11 @@ Open `http://localhost:3010` in a browser. The UI and the `/api/*` routes
 are served by the same Next.js process — no separate server or proxy
 needed.
 
+`better-sqlite3` is held at 12.x on purpose: the 13.x releases publish no
+prebuilt binaries, so installing them compiles from source and needs a
+local C++ toolchain. The 12.x line ships prebuilds for current Node
+versions, which keeps `npm install` working without one.
+
 ### Database
 
 The SQLite database is not committed. On first start, `src/lib/db.js`
