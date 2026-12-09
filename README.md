@@ -45,6 +45,11 @@ Open `http://localhost:3010` in a browser. The UI and the `/api/*` routes
 are served by the same Next.js process — no separate server or proxy
 needed.
 
+The SQLite database is not committed. On first start, `src/lib/db.js`
+creates `data/badge-designer.sqlite`, applies the schema, and seeds one
+sample "Visitor Badge" template so the editor has something to open.
+Delete the file to start over.
+
 For a production build:
 
 ```bash

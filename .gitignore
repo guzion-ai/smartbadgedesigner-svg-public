@@ -3,6 +3,8 @@
 .next/
 node_modules/
 
-# SQLite runtime files (WAL journal and shared-memory index)
+# Local database. The schema is created on boot by src/lib/db.js and a sample
+# template is seeded on first run, so the file never needs to be committed.
+data/*.sqlite
 data/*.sqlite-shm
 data/*.sqlite-wal
