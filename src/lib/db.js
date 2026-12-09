@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import Database from "better-sqlite3";
-import { SEED_TEMPLATE } from "./seedTemplate";
+import { SEED_TEMPLATES } from "./seedTemplates";
 
 const dataDir = path.join(process.cwd(), "data");
 fs.mkdirSync(dataDir, { recursive: true });
@@ -63,26 +63,32 @@ const openDb = () => {
   }
 
   // The database file is not committed, so a fresh clone starts empty. Insert
-  // the sample template once to give the editor something to open; a user who
-  // deletes it keeps an empty list, since this only fires on a zero-row table.
+  // the sample templates once to give the editor something to open; a user who
+  // deletes them keeps an empty list, since this only fires on a zero-row table.
   const { count } = database.prepare("SELECT COUNT(*) AS count FROM cardtemplate").get();
 
   if (count === 0) {
-    database
-      .prepare(
-        `
-        INSERT INTO cardtemplate
-          (id, name, description, front_svg, back_svg)
-        VALUES (?, ?, ?, ?, ?)
-      `,
-      )
-      .run(
-        crypto.randomUUID(),
-        SEED_TEMPLATE.name,
-        SEED_TEMPLATE.description,
-        SEED_TEMPLATE.front_svg,
-        SEED_TEMPLATE.back_svg,
-      );
+    const insert = database.prepare(
+      `
+      INSERT INTO cardtemplate
+        (id, name, description, front_svg, back_svg)
+      VALUES (?, ?, ?, ?, ?)
+    `,
+    );
+
+    const insertAll = database.transaction((templates) => {
+      for (const template of templates) {
+        insert.run(
+          crypto.randomUUID(),
+          template.name,
+          template.description,
+          template.front_svg,
+          template.back_svg,
+        );
+      }
+    });
+
+    insertAll(SEED_TEMPLATES);
   }
 
   return database;

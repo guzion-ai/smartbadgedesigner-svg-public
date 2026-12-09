@@ -46,9 +46,9 @@ are served by the same Next.js process — no separate server or proxy
 needed.
 
 The SQLite database is not committed. On first start, `src/lib/db.js`
-creates `data/badge-designer.sqlite`, applies the schema, and seeds one
-sample "Visitor Badge" template so the editor has something to open.
-Delete the file to start over.
+creates `data/badge-designer.sqlite`, applies the schema, and seeds the
+six sample badges in `src/lib/seedTemplates.js` so the editor has
+something to open. Delete the file to start over.
 
 For a production build:
 
